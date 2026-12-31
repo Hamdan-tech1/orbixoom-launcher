@@ -18,7 +18,7 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "compression": "store",
+    "compression": "maximum",
     "appId": "local.orbixoom.launcher",
     "productName": "Orbixoom Launcher",
     "copyright": "Orbixoom",
