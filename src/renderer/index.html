@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Orbixoom Launcher</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" data-page="home">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="dim" aria-hidden="true"></div>
+
+  <header class="titlebar">
+    <img class="tb-icon" src="../assets/icon.png" alt="">
+    <span class="tb-name">Orbixoom Launcher</span>
+  </header>
+
+  <main>
+    <!-- Main menu -->
+    <section id="page-home" class="page active" aria-label="Main menu">
+      <div id="logo-slot" aria-label="Orbixoom"><img src="../assets/orbixoom-logo.png" alt=""><span>ORBIXOOM</span></div>
+
+      <nav class="menu" aria-label="Main menu">
+        <div id="play-area"></div>
+        <button class="bb" data-nav="profiles">Profiles</button>
+        <button class="bb" data-nav="settings">Launcher settings</button>
+        <button class="bb" data-nav="accounts">Account</button>
+      </nav>
+
+      <button id="home-player" class="player-btn" data-nav="dress" aria-label="Change skin and cape">
+        <span id="nametag" class="nametag"></span>
+        <span id="home-stage" class="home-stage"></span>
+      </button>
+
+      <div class="corner left">
+        <div class="sq-wrap">
+          <button class="sq-btn" data-nav="profiles" aria-label="Profiles" title="Profiles and Minecraft versions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7 12 12 3 7z" fill="#8fd16a"/><path d="M3 7l9 5v10L3 17z" fill="#a8744a"/><path d="M21 7l-9 5v10l9-5z" fill="#7a5233"/></svg>
+          </button>
+          <span class="sq-label">Profiles</span>
+        </div>
+        <div class="sq-wrap">
+          <button class="sq-btn" data-act="toggle-log" aria-label="Game log" title="Game log">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9l4 3-4 3M13 16h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <span class="sq-label">Log</span>
+        </div>
+      </div>
+      <div class="corner right">
+        <div class="sq-wrap">
+          <button class="sq-btn" data-nav="dress" aria-label="Skins and capes" title="Skins and capes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9V8a2.5 2.5 0 1 0-2.5-2.5M12 9l10 8H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="sq-label">Skins</span>
+        </div>
+      </div>
+      <span class="ver" id="app-ver"></span>
+    </section>
+
+    <!-- Account: offline or Microsoft -->
+    <section id="page-accounts" class="page" aria-label="Account">
+      <header class="page-head">
+        <button class="bb sm" data-nav="home">Back</button>
+        <h2>Account</h2>
+      </header>
+      <div class="page-body">
+        <div class="seg" role="tablist" aria-label="Account type">
+          <button role="tab" data-act="acct-tab" data-t="offline">Offline</button>
+          <button role="tab" data-act="acct-tab" data-t="microsoft">Microsoft</button>
+        </div>
+        <div id="acct-pane"></div>
+      </div>
+    </section>
+
+    <!-- Profiles + version install -->
+    <section id="page-profiles" class="page" aria-label="Profiles">
+      <header class="page-head">
+        <button class="bb sm" data-nav="home">Back</button>
+        <h2>Profiles</h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab" data-tab="profiles">My profiles</button>
+          <button role="tab" class="tab" data-tab="versions">Game version</button>
+        </div>
+      </header>
+      <div class="page-body" id="profiles-body"></div>
+    </section>
+
+    <!-- Launcher settings -->
+    <section id="page-settings" class="page" aria-label="Launcher settings">
+      <header class="page-head">
+        <button class="bb sm" data-nav="home">Back</button>
+        <h2>Launcher settings</h2>
+      </header>
+      <div class="page-body" id="settings-body"></div>
+    </section>
+
+    <!-- Skins and capes -->
+    <section id="page-dress" class="page" aria-label="Skins and capes">
+      <header class="page-head">
+        <button class="bb sm" data-nav="home">Back</button>
+        <h2>Skins and capes</h2>
+      </header>
+      <div class="page-body dress-body">
+        <div class="dress">
+          <div class="dress-left">
+            <div id="dress-stage" class="stage"></div>
+            <div id="dress-name" class="stage-name"></div>
+            <p id="dress-note" class="hint"></p>
+          </div>
+          <div class="dress-right">
+            <div class="seg" role="tablist" aria-label="Skins or capes">
+              <button role="tab" data-act="dress-tab" data-t="skins">Skins</button>
+              <button role="tab" data-act="dress-tab" data-t="capes">Capes</button>
+            </div>
+            <div id="dress-pane"></div>
+            <div class="dress-actions"><button id="dress-apply" class="bb green" data-act="dress-apply">Apply</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="log-drawer" hidden aria-label="Game log">
+    <div class="log-head">
+      <b>Game log</b>
+      <span class="spacer"></span>
+      <button class="bb sm" data-act="log-copy">Copy</button>
+      <button class="bb sm" data-act="log-clear">Clear</button>
+      <button class="bb sm" data-act="toggle-log">Close</button>
+    </div>
+    <pre id="log" tabindex="0"></pre>
+  </aside>
+
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+</div>
+<script src="skin3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

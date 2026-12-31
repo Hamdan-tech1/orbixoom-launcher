@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+*.exe
+*.jar
+*.zip
+*.jks
+*.keystore
+.env*
+config.json
+orbixoom-profile/*
+!orbixoom-profile/Orbixoom-1.8.9.json
